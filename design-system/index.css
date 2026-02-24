@@ -1,0 +1,22 @@
+/**
+ * Job Notification App - Design System
+ * Premium SaaS Design Foundation
+ * 
+ * Version: 1.0.0
+ * 
+ * Philosophy: Calm, intentional, coherent, confident
+ * 
+ * Import this file to access the complete design system.
+ */
+
+/* Design Tokens - CSS Custom Properties */
+@import './tokens.css';
+
+/* Typography System - Fonts & Text Styles */
+@import './typography.css';
+
+/* Layout System - Page Structure & Spacing */
+@import './layout.css';
+
+/* Component Library - UI Components */
+@import './components.css';
