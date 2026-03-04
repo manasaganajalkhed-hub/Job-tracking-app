@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Job Notification App</title>
+  <link rel="stylesheet" href="design-system/index.css">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <div class="app-shell">
+    
+    <!-- Top Bar -->
+    <header class="top-bar">
+      <div class="top-bar__brand">Job Notification App</div>
+      <nav class="top-bar__nav">
+        <button class="nav-link nav-link--active" data-page="dashboard">Dashboard</button>
+        <button class="nav-link" data-page="jobs">Jobs</button>
+        <button class="nav-link" data-page="alerts">Alerts</button>
+        <button class="nav-link" data-page="settings">Settings</button>
+      </nav>
+      <div class="top-bar__status">
+        <span class="badge badge--success">
+          <span class="status-dot status-dot--success"></span>
+          3 New Jobs
+        </span>
+      </div>
+    </header>
+    
+    <!-- Main App Container -->
+    <div id="app-container">
+      
+      <!-- Dashboard Page -->
+      <div id="page-dashboard" class="page page--active">
+        <div class="context-header">
+          <h1 class="context-header__headline">Dashboard</h1>
+          <p class="context-header__subtext">Track your job search progress and stay updated with the latest opportunities.</p>
+        </div>
+        
+        <main class="main-content">
+          <div class="workspace-primary">
+            
+            <!-- Stats Grid -->
+            <div class="stats-grid">
+              <div class="stat-card">
+                <span class="stat-card__value">24</span>
+                <span class="stat-card__label">New Jobs Today</span>
+              </div>
+              <div class="stat-card">
+                <span class="stat-card__value">156</span>
+                <span class="stat-card__label">Jobs This Week</span>
+              </div>
+              <div class="stat-card">
+                <span class="stat-card__value">5</span>
+                <span class="stat-card__label">Active Alerts</span>
+              </div>
+              <div class="stat-card">
+                <span class="stat-card__value">89%</span>
+                <span class="stat-card__label">Match Rate</span>
+              </div>
+            </div>
+            
+            <!-- Recent Jobs -->
+            <section class="section">
+              <div class="section__header">
+                <h2 class="heading-4">Recent Jobs</h2>
+                <button class="btn btn--ghost btn--sm" data-page="jobs">View All</button>
+              </div>
+              
+              <div class="job-list" id="recent-jobs">
+                <!-- Jobs populated by JS -->
+              </div>
+            </section>
+            
+          </div>
+          
+          <aside class="workspace-secondary">
+            <div class="panel">
+              <div class="panel__header">
+                <h3 class="panel__title">Notifications</h3>
+              </div>
+              
+              <div class="notification-list" id="notifications-preview">
+                <!-- Notifications populated by JS -->
+              </div>
+              
+              <div class="mt-3">
+                <button class="btn btn--secondary" style="width: 100%;" data-page="alerts">View All Alerts</button>
+              </div>
+            </div>
+            
+            <div class="panel mt-3">
+              <div class="panel__header">
+                <h3 class="panel__title">Quick Actions</h3>
+              </div>
+              <div class="flex flex-col gap-2">
+                <button class="btn btn--primary" style="width: 100%;" id="btn-new-alert">Create Job Alert</button>
+                <button class="btn btn--secondary" style="width: 100%;" data-page="settings">Manage Preferences</button>
+              </div>
+            </div>
+          </aside>
+        </main>
+      </div>
+      
+      <!-- Jobs Page -->
+      <div id="page-jobs" class="page">
+        <div class="context-header">
+          <h1 class="context-header__headline">Job Listings</h1>
+          <p class="context-header__subtext">Browse all available positions matching your preferences.</p>
+        </div>
+        
+        <main class="main-content">
+          <div class="workspace-primary">
+            
+            <!-- Search & Filters -->
+            <div class="search-bar">
+              <input type="text" class="input search-input" placeholder="Search jobs by title, company, or keywords..." id="job-search">
+              <button class="btn btn--primary">Search</button>
+            </div>
+            
+            <!-- Filter Tags -->
+            <div class="filter-tags">
+              <button class="filter-tag filter-tag--active">All Jobs</button>
+              <button class="filter-tag">Remote</button>
+              <button class="filter-tag">Full-time</button>
+              <button class="filter-tag">Engineering</button>
+              <button class="filter-tag">Design</button>
+            </div>
+            
+            <!-- Job Listings -->
+            <div class="job-list job-list--full" id="all-jobs">
+              <!-- Jobs populated by JS -->
+            </div>
+            
+          </div>
+          
+          <aside class="workspace-secondary">
+            <div class="panel">
+              <div class="panel__header">
+                <h3 class="panel__title">Filters</h3>
+              </div>
+              
+              <div class="form-group">
+                <label class="form-label">Location</label>
+                <select class="input select" id="filter-location">
+                  <option value="">All Locations</option>
+                  <option value="remote">Remote</option>
+                  <option value="san-francisco">San Francisco, CA</option>
+                  <option value="new-york">New York, NY</option>
+                  <option value="austin">Austin, TX</option>
+                </select>
+              </div>
+              
+              <div class="form-group">
+                <label class="form-label">Job Type</label>
+                <select class="input select" id="filter-type">
+                  <option value="">All Types</option>
+                  <option value="full-time">Full-time</option>
+                  <option value="part-time">Part-time</option>
+                  <option value="contract">Contract</option>
+                </select>
+              </div>
+              
+              <div class="form-group">
+                <label class="form-label">Experience Level</label>
+                <select class="input select" id="filter-experience">
+                  <option value="">All Levels</option>
+                  <option value="entry">Entry Level</option>
+                  <option value="mid">Mid Level</option>
+                  <option value="senior">Senior Level</option>
+                </select>
+              </div>
+              
+              <div class="form-group">
+                <label class="form-label">Salary Range</label>
+                <select class="input select" id="filter-salary">
+                  <option value="">Any Salary</option>
+                  <option value="50-75">$50k - $75k</option>
+                  <option value="75-100">$75k - $100k</option>
+                  <option value="100-150">$100k - $150k</option>
+                  <option value="150+">$150k+</option>
+                </select>
+              </div>
+              
+              <button class="btn btn--primary" style="width: 100%;">Apply Filters</button>
+            </div>
+          </aside>
+        </main>
+      </div>
+      
+      <!-- Alerts Page -->
+      <div id="page-alerts" class="page">
+        <div class="context-header">
+          <h1 class="context-header__headline">Job Alerts</h1>
+          <p class="context-header__subtext">Manage your job alerts and notification preferences.</p>
+        </div>
+        
+        <main class="main-content">
+          <div class="workspace-primary">
+            
+            <!-- Active Alerts -->
+            <section class="section">
+              <div class="section__header">
+                <h2 class="heading-4">Active Alerts</h2>
+                <button class="btn btn--primary btn--sm" id="btn-create-alert">New Alert</button>
+              </div>
+              
+              <div class="alert-list" id="active-alerts">
+                <!-- Alerts populated by JS -->
+              </div>
+            </section>
+            
+            <!-- Recent Notifications -->
+            <section class="section">
+              <div class="section__header">
+                <h2 class="heading-4">Recent Notifications</h2>
+                <button class="btn btn--ghost btn--sm" id="btn-mark-read">Mark All Read</button>
+              </div>
+              
+              <div class="notification-list notification-list--full" id="all-notifications">
+                <!-- Notifications populated by JS -->
+              </div>
+            </section>
+            
+          </div>
+          
+          <aside class="workspace-secondary">
+            <div class="panel">
+              <div class="panel__header">
+                <h3 class="panel__title">Alert Summary</h3>
+              </div>
+              
+              <div class="summary-list">
+                <div class="summary-item">
+                  <span class="summary-item__label">Active Alerts</span>
+                  <span class="summary-item__value">5</span>
+                </div>
+                <div class="summary-item">
+                  <span class="summary-item__label">Jobs Matched Today</span>
+                  <span class="summary-item__value">24</span>
+                </div>
+                <div class="summary-item">
+                  <span class="summary-item__label">Unread Notifications</span>
+                  <span class="summary-item__value">8</span>
+                </div>
+              </div>
+            </div>
+            
+            <div class="panel mt-3">
+              <div class="panel__header">
+                <h3 class="panel__title">Notification Schedule</h3>
+              </div>
+              <p class="caption mb-2">You receive notifications:</p>
+              <ul class="checklist">
+                <li class="checklist__item checklist__item--completed">
+                  <div class="checklist__checkbox checklist__checkbox--checked"></div>
+                  <span class="checklist__label">Instant for high-match jobs</span>
+                </li>
+                <li class="checklist__item checklist__item--completed">
+                  <div class="checklist__checkbox checklist__checkbox--checked"></div>
+                  <span class="checklist__label">Daily digest at 9:00 AM</span>
+                </li>
+                <li class="checklist__item">
+                  <div class="checklist__checkbox"></div>
+                  <span class="checklist__label">Weekly summary</span>
+                </li>
+              </ul>
+              <div class="mt-3">
+                <button class="btn btn--secondary btn--sm" style="width: 100%;" data-page="settings">Edit Schedule</button>
+              </div>
+            </div>
+          </aside>
+        </main>
+      </div>
+      
+      <!-- Settings Page -->
+      <div id="page-settings" class="page">
+        <div class="context-header">
+          <h1 class="context-header__headline">Settings</h1>
+          <p class="context-header__subtext">Customize your job search preferences and notification settings.</p>
+        </div>
+        
+        <main class="main-content">
+          <div class="workspace-full">
+            
+            <div class="settings-grid">
+              
+              <!-- Profile Settings -->
+              <div class="card">
+                <div class="card__header">
+                  <h3 class="card__title">Profile</h3>
+                  <p class="card__subtitle">Your personal information</p>
+                </div>
+                <div class="card__body">
+                  <div class="form-group">
+                    <label class="form-label">Full Name</label>
+                    <input type="text" class="input" value="John Doe">
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">Email Address</label>
+                    <input type="email" class="input" value="john.doe@example.com">
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">Phone Number</label>
+                    <input type="tel" class="input" placeholder="(555) 123-4567">
+                  </div>
+                </div>
+                <div class="card__footer">
+                  <button class="btn btn--primary btn--sm">Save Changes</button>
+                </div>
+              </div>
+              
+              <!-- Job Preferences -->
+              <div class="card">
+                <div class="card__header">
+                  <h3 class="card__title">Job Preferences</h3>
+                  <p class="card__subtitle">What kind of jobs are you looking for?</p>
+                </div>
+                <div class="card__body">
+                  <div class="form-group">
+                    <label class="form-label">Desired Job Titles</label>
+                    <input type="text" class="input" value="Software Engineer, Frontend Developer">
+                    <p class="form-hint">Separate multiple titles with commas</p>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">Preferred Locations</label>
+                    <select class="input select" multiple>
+                      <option selected>Remote</option>
+                      <option selected>San Francisco, CA</option>
+                      <option>New York, NY</option>
+                      <option>Austin, TX</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">Minimum Salary</label>
+                    <select class="input select">
+                      <option>No minimum</option>
+                      <option>$50,000</option>
+                      <option>$75,000</option>
+                      <option selected>$100,000</option>
+                      <option>$150,000</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="card__footer">
+                  <button class="btn btn--primary btn--sm">Save Preferences</button>
+                </div>
+              </div>
+              
+              <!-- Notification Settings -->
+              <div class="card">
+                <div class="card__header">
+                  <h3 class="card__title">Notifications</h3>
+                  <p class="card__subtitle">How would you like to be notified?</p>
+                </div>
+                <div class="card__body">
+                  <div class="toggle-group">
+                    <div class="toggle-item">
+                      <div>
+                        <span class="toggle-item__label">Email Notifications</span>
+                        <p class="caption">Receive job alerts via email</p>
+                      </div>
+                      <label class="toggle">
+                        <input type="checkbox" checked>
+                        <span class="toggle__slider"></span>
+                      </label>
+                    </div>
+                    <div class="toggle-item">
+                      <div>
+                        <span class="toggle-item__label">Instant Alerts</span>
+                        <p class="caption">Get notified immediately for high-match jobs</p>
+                      </div>
+                      <label class="toggle">
+                        <input type="checkbox" checked>
+                        <span class="toggle__slider"></span>
+                      </label>
+                    </div>
+                    <div class="toggle-item">
+                      <div>
+                        <span class="toggle-item__label">Daily Digest</span>
+                        <p class="caption">Receive a daily summary of new jobs</p>
+                      </div>
+                      <label class="toggle">
+                        <input type="checkbox" checked>
+                        <span class="toggle__slider"></span>
+                      </label>
+                    </div>
+                    <div class="toggle-item">
+                      <div>
+                        <span class="toggle-item__label">Weekly Summary</span>
+                        <p class="caption">Get a weekly overview of your job search</p>
+                      </div>
+                      <label class="toggle">
+                        <input type="checkbox">
+                        <span class="toggle__slider"></span>
+                      </label>
+                    </div>
+                  </div>
+                </div>
+                <div class="card__footer">
+                  <button class="btn btn--primary btn--sm">Save Settings</button>
+                </div>
+              </div>
+              
+              <!-- Account Settings -->
+              <div class="card">
+                <div class="card__header">
+                  <h3 class="card__title">Account</h3>
+                  <p class="card__subtitle">Manage your account settings</p>
+                </div>
+                <div class="card__body">
+                  <div class="form-group">
+                    <label class="form-label">Current Password</label>
+                    <input type="password" class="input" placeholder="Enter current password">
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">New Password</label>
+                    <input type="password" class="input" placeholder="Enter new password">
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">Confirm New Password</label>
+                    <input type="password" class="input" placeholder="Confirm new password">
+                  </div>
+                </div>
+                <div class="card__footer">
+                  <button class="btn btn--secondary btn--sm">Change Password</button>
+                  <button class="btn btn--ghost btn--sm text-error">Delete Account</button>
+                </div>
+              </div>
+              
+            </div>
+            
+          </div>
+        </main>
+      </div>
+      
+    </div>
+    
+    <!-- Create Alert Modal -->
+    <div class="modal" id="modal-create-alert">
+      <div class="modal__backdrop"></div>
+      <div class="modal__container">
+        <div class="modal__header">
+          <h2 class="heading-4">Create Job Alert</h2>
+          <button class="modal__close" id="modal-close">&times;</button>
+        </div>
+        <div class="modal__body">
+          <div class="form-group">
+            <label class="form-label">Alert Name</label>
+            <input type="text" class="input" placeholder="e.g., Senior React Developer">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Keywords</label>
+            <input type="text" class="input" placeholder="e.g., React, TypeScript, Remote">
+            <p class="form-hint">Separate keywords with commas</p>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Location</label>
+            <select class="input select">
+              <option>Any Location</option>
+              <option>Remote Only</option>
+              <option>San Francisco, CA</option>
+              <option>New York, NY</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Job Type</label>
+            <select class="input select">
+              <option>Any Type</option>
+              <option>Full-time</option>
+              <option>Part-time</option>
+              <option>Contract</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Minimum Salary</label>
+            <select class="input select">
+              <option>No minimum</option>
+              <option>$50,000+</option>
+              <option>$75,000+</option>
+              <option>$100,000+</option>
+              <option>$150,000+</option>
+            </select>
+          </div>
+        </div>
+        <div class="modal__footer">
+          <button class="btn btn--secondary" id="modal-cancel">Cancel</button>
+          <button class="btn btn--primary" id="modal-save">Create Alert</button>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Proof Footer -->
+    <footer class="proof-footer">
+      <div class="proof-footer__inner">
+        <div class="proof-footer__item proof-footer__item--completed">
+          <div class="proof-footer__checkbox proof-footer__checkbox--checked">
+            <svg width="10" height="10" viewBox="0 0 10 10" fill="currentColor">
+              <path d="M8.5 2.5L4 7L2 5" stroke="white" stroke-width="1.5" fill="none"/>
+            </svg>
+          </div>
+          <span>UI Built</span>
+        </div>
+        <div class="proof-footer__item proof-footer__item--completed">
+          <div class="proof-footer__checkbox proof-footer__checkbox--checked">
+            <svg width="10" height="10" viewBox="0 0 10 10" fill="currentColor">
+              <path d="M8.5 2.5L4 7L2 5" stroke="white" stroke-width="1.5" fill="none"/>
+            </svg>
+          </div>
+          <span>Logic Working</span>
+        </div>
+        <div class="proof-footer__item proof-footer__item--completed">
+          <div class="proof-footer__checkbox proof-footer__checkbox--checked">
+            <svg width="10" height="10" viewBox="0 0 10 10" fill="currentColor">
+              <path d="M8.5 2.5L4 7L2 5" stroke="white" stroke-width="1.5" fill="none"/>
+            </svg>
+          </div>
+          <span>Test Passed</span>
+        </div>
+        <div class="proof-footer__item">
+          <div class="proof-footer__checkbox"></div>
+          <span>Deployed</span>
+        </div>
+      </div>
+    </footer>
+    
+  </div>
+  
+  <script src="js/app.js"></script>
+</body>
+</html>
